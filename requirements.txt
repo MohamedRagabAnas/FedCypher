@@ -1,0 +1,3 @@
+networkx>=3.2,<4
+rdflib>=7,<8
+ladybug>=0.18,<0.19

@@ -1,0 +1,36 @@
+@prefix health: <http://localhost:3000/vocab/health#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:3000/bob/profile/card#me>
+    health:age 41 ;
+    health:bloodType "O-" ;
+    health:hasObservation
+        <http://localhost:3000/bob/medical/heart-rate-2026-07-01>,
+        <http://localhost:3000/bob/medical/systolic-2026-07-01> ;
+    health:hasCondition <http://localhost:3000/bob/medical/high-cholesterol> ;
+    health:takesMedication <http://localhost:3000/bob/medical/atorvastatin> .
+
+<http://localhost:3000/bob/medical/heart-rate-2026-07-01>
+    a health:HealthObservation ;
+    health:observationType "resting-heart-rate" ;
+    health:value 72 ;
+    health:unit "bpm" ;
+    health:recordedAt "2026-07-01T07:45:00Z"^^xsd:dateTime .
+
+<http://localhost:3000/bob/medical/systolic-2026-07-01>
+    a health:HealthObservation ;
+    health:observationType "systolic-blood-pressure" ;
+    health:value 118 ;
+    health:unit "mmHg" ;
+    health:recordedAt "2026-07-01T07:50:00Z"^^xsd:dateTime .
+
+<http://localhost:3000/bob/medical/high-cholesterol>
+    a health:MedicalCondition ;
+    health:name "High cholesterol" ;
+    health:diagnosedYear 2024 .
+
+<http://localhost:3000/bob/medical/atorvastatin>
+    a health:Medication ;
+    health:name "Atorvastatin" ;
+    health:dose "20 mg" ;
+    health:frequency "once daily" .

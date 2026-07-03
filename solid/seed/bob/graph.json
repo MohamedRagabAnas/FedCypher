@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "http://localhost:3000/bob/profile/card#me",
+      "labels": ["Person"],
+      "props": {
+        "id": 2,
+        "firstName": "Bob",
+        "lastName": "Example",
+        "age": 41,
+        "bloodType": "O-"
+      }
+    },
+    {
+      "id": "http://localhost:3000/bob/medical/heart-rate-2026-07-01",
+      "labels": ["HealthObservation"],
+      "props": {
+        "observationType": "resting-heart-rate",
+        "value": 72,
+        "unit": "bpm",
+        "recordedAt": "2026-07-01T07:45:00+00:00"
+      }
+    },
+    {
+      "id": "http://localhost:3000/bob/medical/systolic-2026-07-01",
+      "labels": ["HealthObservation"],
+      "props": {
+        "observationType": "systolic-blood-pressure",
+        "value": 118,
+        "unit": "mmHg",
+        "recordedAt": "2026-07-01T07:50:00+00:00"
+      }
+    },
+    {
+      "id": "http://localhost:3000/bob/medical/high-cholesterol",
+      "labels": ["MedicalCondition"],
+      "props": {"name": "High cholesterol", "diagnosedYear": 2024}
+    },
+    {
+      "id": "http://localhost:3000/bob/medical/atorvastatin",
+      "labels": ["Medication"],
+      "props": {"name": "Atorvastatin", "dose": "20 mg", "frequency": "once daily"}
+    },
+    {
+      "id": "http://localhost:3000/bob/activity/2026-07-01",
+      "labels": ["DailyActivity"],
+      "props": {"date": "2026-07-01", "steps": 5200, "activeMinutes": 31, "distanceKm": "3.7"}
+    },
+    {
+      "id": "http://localhost:3000/bob/activity/2026-07-02",
+      "labels": ["DailyActivity"],
+      "props": {"date": "2026-07-02", "steps": 12450, "activeMinutes": 77, "distanceKm": "9.1"}
+    }
+  ],
+  "edges": [
+    {
+      "source": "http://localhost:3000/bob/profile/card#me",
+      "target": "http://localhost:3000/bob/medical/heart-rate-2026-07-01",
+      "type": "HAS_OBSERVATION"
+    },
+    {
+      "source": "http://localhost:3000/bob/profile/card#me",
+      "target": "http://localhost:3000/bob/medical/systolic-2026-07-01",
+      "type": "HAS_OBSERVATION"
+    },
+    {
+      "source": "http://localhost:3000/bob/profile/card#me",
+      "target": "http://localhost:3000/bob/medical/high-cholesterol",
+      "type": "HAS_CONDITION"
+    },
+    {
+      "source": "http://localhost:3000/bob/profile/card#me",
+      "target": "http://localhost:3000/bob/medical/atorvastatin",
+      "type": "TAKES_MEDICATION"
+    },
+    {
+      "source": "http://localhost:3000/bob/profile/card#me",
+      "target": "http://localhost:3000/bob/activity/2026-07-01",
+      "type": "HAS_ACTIVITY"
+    },
+    {
+      "source": "http://localhost:3000/bob/profile/card#me",
+      "target": "http://localhost:3000/bob/activity/2026-07-02",
+      "type": "HAS_ACTIVITY"
+    }
+  ]
+}

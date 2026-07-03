@@ -1,0 +1,36 @@
+@prefix health: <http://localhost:3000/vocab/health#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:3000/alice/profile/card#me>
+    health:age 34 ;
+    health:bloodType "A+" ;
+    health:hasObservation
+        <http://localhost:3000/alice/medical/heart-rate-2026-07-01>,
+        <http://localhost:3000/alice/medical/systolic-2026-07-01> ;
+    health:hasCondition <http://localhost:3000/alice/medical/type-2-diabetes> ;
+    health:takesMedication <http://localhost:3000/alice/medical/metformin> .
+
+<http://localhost:3000/alice/medical/heart-rate-2026-07-01>
+    a health:HealthObservation ;
+    health:observationType "resting-heart-rate" ;
+    health:value 84 ;
+    health:unit "bpm" ;
+    health:recordedAt "2026-07-01T08:00:00Z"^^xsd:dateTime .
+
+<http://localhost:3000/alice/medical/systolic-2026-07-01>
+    a health:HealthObservation ;
+    health:observationType "systolic-blood-pressure" ;
+    health:value 128 ;
+    health:unit "mmHg" ;
+    health:recordedAt "2026-07-01T08:05:00Z"^^xsd:dateTime .
+
+<http://localhost:3000/alice/medical/type-2-diabetes>
+    a health:MedicalCondition ;
+    health:name "Type 2 diabetes" ;
+    health:diagnosedYear 2022 .
+
+<http://localhost:3000/alice/medical/metformin>
+    a health:Medication ;
+    health:name "Metformin" ;
+    health:dose "500 mg" ;
+    health:frequency "twice daily" .

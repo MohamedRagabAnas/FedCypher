@@ -1,0 +1,25 @@
+{
+  "peer_id": "pod-alice",
+  "owner_prefixes": {
+    "pod-alice": ["https://pods.example/alice"],
+    "pod-bob": ["https://pods.example/bob"]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "https://pods.example/alice#me",
+        "labels": ["Person"],
+        "props": {"name": "Alice", "city": "Reading"}
+      }
+    ],
+    "edges": [
+      {
+        "source": "https://pods.example/alice#me",
+        "target": "https://pods.example/bob#me",
+        "target_peer": "pod-bob",
+        "type": "KNOWS",
+        "props": {"since": 2023}
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+services:
+  solid:
+    image: solidproject/community-server:7.1.9
+    container_name: fedcypher-solid
+    command:
+      - -c
+      - "@css:config/file.json"
+      - -f
+      - /data
+      - --seedConfig
+      - /config/seed-config.json
+      - -b
+      - http://localhost:3000/
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./solid/data:/data
+      - ./solid/seed-config.json:/config/seed-config.json:ro
+    restart: unless-stopped
+

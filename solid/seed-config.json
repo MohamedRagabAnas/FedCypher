@@ -1,0 +1,17 @@
+[
+  {
+    "email": "alice@fedcypher.test",
+    "password": "alice-benchmark-password",
+    "pods": [{"name": "alice"}]
+  },
+  {
+    "email": "bob@fedcypher.test",
+    "password": "bob-benchmark-password",
+    "pods": [{"name": "bob"}]
+  },
+  {
+    "email": "researcher@fedcypher.test",
+    "password": "researcher-benchmark-password",
+    "pods": [{"name": "researcher"}]
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "nodes": [
+    {
+      "id": "http://localhost:3000/alice/profile/card#me",
+      "labels": ["Person"],
+      "props": {
+        "id": 1,
+        "firstName": "Alice",
+        "lastName": "Example",
+        "age": 34,
+        "bloodType": "A+"
+      }
+    },
+    {
+      "id": "http://localhost:3000/alice/medical/heart-rate-2026-07-01",
+      "labels": ["HealthObservation"],
+      "props": {
+        "observationType": "resting-heart-rate",
+        "value": 84,
+        "unit": "bpm",
+        "recordedAt": "2026-07-01T08:00:00+00:00"
+      }
+    },
+    {
+      "id": "http://localhost:3000/alice/medical/systolic-2026-07-01",
+      "labels": ["HealthObservation"],
+      "props": {
+        "observationType": "systolic-blood-pressure",
+        "value": 128,
+        "unit": "mmHg",
+        "recordedAt": "2026-07-01T08:05:00+00:00"
+      }
+    },
+    {
+      "id": "http://localhost:3000/alice/medical/type-2-diabetes",
+      "labels": ["MedicalCondition"],
+      "props": {"name": "Type 2 diabetes", "diagnosedYear": 2022}
+    },
+    {
+      "id": "http://localhost:3000/alice/medical/metformin",
+      "labels": ["Medication"],
+      "props": {"name": "Metformin", "dose": "500 mg", "frequency": "twice daily"}
+    },
+    {
+      "id": "http://localhost:3000/alice/activity/2026-07-01",
+      "labels": ["DailyActivity"],
+      "props": {"date": "2026-07-01", "steps": 10420, "activeMinutes": 68, "distanceKm": "7.8"}
+    },
+    {
+      "id": "http://localhost:3000/alice/activity/2026-07-02",
+      "labels": ["DailyActivity"],
+      "props": {"date": "2026-07-02", "steps": 7600, "activeMinutes": 44, "distanceKm": "5.3"}
+    }
+  ],
+  "edges": [
+    {
+      "source": "http://localhost:3000/alice/profile/card#me",
+      "target": "http://localhost:3000/bob/profile/card#me",
+      "target_peer": "pod-bob",
+      "type": "KNOWS",
+      "props": {"creationDate": "2024-01-01T00:00:00+00:00"}
+    },
+    {
+      "source": "http://localhost:3000/alice/profile/card#me",
+      "target": "http://localhost:3000/alice/medical/heart-rate-2026-07-01",
+      "type": "HAS_OBSERVATION"
+    },
+    {
+      "source": "http://localhost:3000/alice/profile/card#me",
+      "target": "http://localhost:3000/alice/medical/systolic-2026-07-01",
+      "type": "HAS_OBSERVATION"
+    },
+    {
+      "source": "http://localhost:3000/alice/profile/card#me",
+      "target": "http://localhost:3000/alice/medical/type-2-diabetes",
+      "type": "HAS_CONDITION"
+    },
+    {
+      "source": "http://localhost:3000/alice/profile/card#me",
+      "target": "http://localhost:3000/alice/medical/metformin",
+      "type": "TAKES_MEDICATION"
+    },
+    {
+      "source": "http://localhost:3000/alice/profile/card#me",
+      "target": "http://localhost:3000/alice/activity/2026-07-01",
+      "type": "HAS_ACTIVITY"
+    },
+    {
+      "source": "http://localhost:3000/alice/profile/card#me",
+      "target": "http://localhost:3000/alice/activity/2026-07-02",
+      "type": "HAS_ACTIVITY"
+    }
+  ]
+}

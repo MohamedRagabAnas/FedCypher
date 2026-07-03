@@ -1,0 +1,23 @@
+{
+  "nodes": {
+    "pod-alice": {
+      "jdbc_url": "jdbc:derby://127.0.0.1:6414/gaiandb",
+      "owner_peer": "pod-alice",
+      "authenticated_requester": "http://localhost:3000/researcher/profile/card#me",
+      "user": "gaiandb",
+      "password_env": "GAIAN_PASSWORD"
+    },
+    "pod-bob": {
+      "jdbc_url": "jdbc:derby://127.0.0.1:6414/gaiandb",
+      "owner_peer": "pod-bob",
+      "authenticated_requester": "http://localhost:3000/researcher/profile/card#me",
+      "user": "gaiandb",
+      "password_env": "GAIAN_PASSWORD"
+    }
+  },
+  "classpath": [
+    "gaian/build/fedcypher-gaian-vti.jar",
+    "${GAIAN_HOME}/lib/*"
+  ],
+  "timeout": 30
+}

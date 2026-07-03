@@ -1,0 +1,46 @@
+{
+  "peer_id": "pod-bob",
+  "graph_backend": "ladybug",
+  "ladybug_database": ":memory:",
+  "reset_graph_on_start": true,
+  "query_source": "property_graph",
+  "authenticated_requester": "http://localhost:3000/researcher/profile/card#me",
+  "service_token": "fedcypher-local-researcher-service",
+  "solid_auth": {
+    "helper": "solid-loader/authenticated-fetch.mjs",
+    "credentials": "solid-loader/runtime/researcher-credentials.json",
+    "webid": "http://localhost:3000/researcher/profile/card#me"
+  },
+  "solid_rdf_resources": [
+    "http://localhost:3000/bob/public/social.ttl",
+    "http://localhost:3000/bob/public/medical.ttl",
+    "http://localhost:3000/bob/public/activity.ttl"
+  ],
+  "property_graph_resources": [
+    "http://localhost:3000/bob/public/graph.json"
+  ],
+  "owner_prefixes": {
+    "pod-alice": ["http://localhost:3000/alice/"],
+    "pod-bob": ["http://localhost:3000/bob/"]
+  },
+  "term_aliases": {
+    "http://localhost:3000/www.ldbc.eu/ldbc_socialnet/1.0/vocabulary/Person": "Person",
+    "http://localhost:3000/www.ldbc.eu/ldbc_socialnet/1.0/vocabulary/firstName": "firstName",
+    "http://localhost:3000/www.ldbc.eu/ldbc_socialnet/1.0/vocabulary/lastName": "lastName",
+    "http://localhost:3000/vocab/health#HealthObservation": "HealthObservation",
+    "http://localhost:3000/vocab/health#DailyActivity": "DailyActivity",
+    "http://localhost:3000/vocab/health#MedicalCondition": "MedicalCondition",
+    "http://localhost:3000/vocab/health#Medication": "Medication",
+    "http://localhost:3000/vocab/health#hasObservation": "HAS_OBSERVATION",
+    "http://localhost:3000/vocab/health#hasActivity": "HAS_ACTIVITY",
+    "http://localhost:3000/vocab/health#hasCondition": "HAS_CONDITION",
+    "http://localhost:3000/vocab/health#takesMedication": "TAKES_MEDICATION"
+  },
+  "edge_resource_rules": [
+    {
+      "predicate_name": "knows",
+      "target_predicate_name": "hasPerson",
+      "type": "KNOWS"
+    }
+  ]
+}

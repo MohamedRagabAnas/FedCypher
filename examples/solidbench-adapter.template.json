@@ -1,0 +1,21 @@
+{
+  "peer_id": "pod-00000000000000000933",
+  "solid_rdf_resources": [
+    "http://localhost:3001/pods/00000000000000000933/profile/card"
+  ],
+  "owner_prefixes": {
+    "pod-00000000000000000933": [
+      "http://localhost:3001/pods/00000000000000000933/"
+    ],
+    "pod-REPLACE_WITH_TARGET_ID": [
+      "http://localhost:3001/pods/REPLACE_WITH_TARGET_ID/"
+    ]
+  },
+  "edge_resource_rules": [
+    {
+      "predicate_name": "knows",
+      "target_predicate_name": "hasPerson",
+      "type": "KNOWS"
+    }
+  ]
+}

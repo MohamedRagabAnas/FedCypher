@@ -1,0 +1,14 @@
+call setlt('FC_NODES', 'NODE_ID VARCHAR(2048), OWNER_PEER VARCHAR(255), LABELS_JSON VARCHAR(32672), PROPERTIES_JSON VARCHAR(32672)', '') ;
+call setlt('FC_EDGES', 'SOURCE_ID VARCHAR(2048), RELATIONSHIP_TYPE VARCHAR(255), TARGET_ID VARCHAR(2048), TARGET_PEER VARCHAR(255), PROPERTIES_JSON VARCHAR(32672)', '') ;
+call setdsvti('FC_NODES', 'ALICE', 'com.ibm.db2j.FedCypherVTI', 'aliceNodes,nodes,http://127.0.0.1:4101', 'MAP_COLUMNS_BY_POSITION', '') ;
+call setdsvti('FC_NODES', 'BOB', 'com.ibm.db2j.FedCypherVTI', 'bobNodes,nodes,http://127.0.0.1:4102', 'MAP_COLUMNS_BY_POSITION', '') ;
+call setdsvti('FC_EDGES', 'ALICE', 'com.ibm.db2j.FedCypherVTI', 'aliceEdges,edges,http://127.0.0.1:4101', 'MAP_COLUMNS_BY_POSITION', '') ;
+call setdsvti('FC_EDGES', 'BOB', 'com.ibm.db2j.FedCypherVTI', 'bobEdges,edges,http://127.0.0.1:4102', 'MAP_COLUMNS_BY_POSITION', '') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.aliceNodes.requester', 'http://localhost:3000/researcher/profile/card#me') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.aliceNodes.token', 'fedcypher-local-researcher-service') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.bobNodes.requester', 'http://localhost:3000/researcher/profile/card#me') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.bobNodes.token', 'fedcypher-local-researcher-service') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.aliceEdges.requester', 'http://localhost:3000/researcher/profile/card#me') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.aliceEdges.token', 'fedcypher-local-researcher-service') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.bobEdges.requester', 'http://localhost:3000/researcher/profile/card#me') ;
+call setconfigproperty('com.ibm.db2j.FedCypherVTI.bobEdges.token', 'fedcypher-local-researcher-service') ;

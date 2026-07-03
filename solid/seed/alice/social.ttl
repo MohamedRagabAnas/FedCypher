@@ -1,0 +1,13 @@
+@prefix sn: <http://localhost:3000/www.ldbc.eu/ldbc_socialnet/1.0/vocabulary/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:3000/alice/profile/card#me>
+    a sn:Person ;
+    sn:id 1 ;
+    sn:firstName "Alice" ;
+    sn:lastName "Example" ;
+    sn:knows _:alice_knows_bob .
+
+_:alice_knows_bob
+    sn:hasPerson <http://localhost:3000/bob/profile/card#me> ;
+    sn:creationDate "2024-01-01T00:00:00Z"^^xsd:dateTime .

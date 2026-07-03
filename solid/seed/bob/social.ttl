@@ -1,0 +1,7 @@
+@prefix sn: <http://localhost:3000/www.ldbc.eu/ldbc_socialnet/1.0/vocabulary/> .
+
+<http://localhost:3000/bob/profile/card#me>
+    a sn:Person ;
+    sn:id 2 ;
+    sn:firstName "Bob" ;
+    sn:lastName "Example" .

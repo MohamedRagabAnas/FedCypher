@@ -1,0 +1,21 @@
+@prefix health: <http://localhost:3000/vocab/health#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:3000/bob/profile/card#me>
+    health:hasActivity
+        <http://localhost:3000/bob/activity/2026-07-01>,
+        <http://localhost:3000/bob/activity/2026-07-02> .
+
+<http://localhost:3000/bob/activity/2026-07-01>
+    a health:DailyActivity ;
+    health:date "2026-07-01"^^xsd:date ;
+    health:steps 5200 ;
+    health:activeMinutes 31 ;
+    health:distanceKm 3.7 .
+
+<http://localhost:3000/bob/activity/2026-07-02>
+    a health:DailyActivity ;
+    health:date "2026-07-02"^^xsd:date ;
+    health:steps 12450 ;
+    health:activeMinutes 77 ;
+    health:distanceKm 9.1 .

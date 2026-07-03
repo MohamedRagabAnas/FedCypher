@@ -1,0 +1,8 @@
+{
+  "endpoints": {
+    "pod-alice": "http://127.0.0.1:4101",
+    "pod-bob": "http://127.0.0.1:4102"
+  },
+  "service_token": "fedcypher-local-researcher-service",
+  "timeout": 10
+}

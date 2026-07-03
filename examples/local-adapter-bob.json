@@ -1,0 +1,17 @@
+{
+  "peer_id": "pod-bob",
+  "owner_prefixes": {
+    "pod-alice": ["https://pods.example/alice"],
+    "pod-bob": ["https://pods.example/bob"]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "https://pods.example/bob#me",
+        "labels": ["Person"],
+        "props": {"name": "Bob", "city": "London"}
+      }
+    ],
+    "edges": []
+  }
+}
